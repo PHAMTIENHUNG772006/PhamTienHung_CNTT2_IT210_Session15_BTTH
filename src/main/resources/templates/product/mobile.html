@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div class="container">
+
+  <div th:replace="layout/header :: body"></div>
+
+  <h2>Danh sách Mobile (nhẹ)</h2>
+
+  <table border="1" cellpadding="10">
+    <tr>
+      <th>Tên</th>
+      <th>Giá</th>
+    </tr>
+
+    <tr th:each="p : ${products}">
+      <td th:text="${p.productName}"></td>
+      <td th:text="${p.price}"></td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

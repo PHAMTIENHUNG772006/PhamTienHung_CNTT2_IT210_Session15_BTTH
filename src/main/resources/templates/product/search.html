@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div th:replace="layout/header :: body"></div>
+
+<h2>Tìm kiếm sản phẩm</h2>
+
+<form th:action="@{/products/search}" method="get">
+    Tên:
+    <input type="text" name="keyword" th:value="${keyword}">
+
+    Giá từ:
+    <input type="number" name="min" th:value="${min}">
+
+    đến:
+    <input type="number" name="max" th:value="${max}">
+
+    <button type="submit">Tìm</button>
+</form>
+
+<p style="color:red" th:text="${error}"></p>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Tên</th>
+        <th>Giá</th>
+    </tr>
+
+    <tr th:each="p : ${products}">
+        <td th:text="${p.productName}"></td>
+        <td th:text="${p.price}"></td>
+    </tr>
+</table>
+
+</body>
+</html>
